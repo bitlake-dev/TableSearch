@@ -14,7 +14,7 @@ A **free, open-source Power BI custom visual**: a table with **a search box unde
 header**. Click a header to sort, type to filter that column, click rows to cross-filter the
 report.
 
-MIT licensed, public at <https://github.com/francesco1119/TableSearch>, and to be listed free on
+MIT licensed, public at <https://github.com/bitlake-dev/TableSearch>, and to be listed free on
 AppSource so it can be installed from Power BI's *Get more visuals*.
 
 ## Identity — do not change these
@@ -192,7 +192,7 @@ BI Desktop's own transition UI, not a TableSearch bug — don't chase it if seen
 
 # Next time — start here
 
-**1.3.12.0 is built locally only** (2026-12-26): not pushed, not sent to Partner Center. Tested in
+**1.3.12.0 is pushed to GitHub, not sent to Partner Center** (2026-12-26). Rebuild it before sending: the links in `pbiviz.json` changed to bitlake-dev after the build. Tested in
 Power BI Desktop 2.161 the same day (update from 1.3.11, totals, filter, sort, tooltip, slicer). 1.3.11.0 is the version Microsoft is validating; keep its package in `dist/`. Change:
 numeric columns with no format string in the model get thousands separators and sensible decimals
 (`defaultDecimals` in `src/table.ts`); whole-number columns stay as they were, and the filter box matches
@@ -225,9 +225,9 @@ What the submission used, for when all three are resolved and it's time to resub
 | Package | `dist/TableSearch.1.3.11.0.pbiviz` (rebuild with `npm run package`; run `npm install` first on a fresh machine) |
 | Sample report | `sample.pbix` (Financial Sample data, visual on a page). **Partner Center requires it** — not optional, and it is not in the repo. Built from `Sample/` (PBIP), not yet exported |
 | Screenshots | `assets/screenshot-1.png`, `screenshot-2.png` — Partner Center wants exactly 1366×768 PNG, filename alphanumeric/dash/underscore only |
-| Support URL | <https://github.com/francesco1119/TableSearch/issues> |
-| Privacy policy | <https://github.com/francesco1119/TableSearch/blob/main/PRIVACY.md> |
-| Terms of use (EULA) | <https://github.com/francesco1119/TableSearch/blob/main/TERMS.md> |
+| Support URL | <https://github.com/bitlake-dev/TableSearch/issues> |
+| Privacy policy | <https://github.com/bitlake-dev/TableSearch/blob/main/PRIVACY.md> |
+| Terms of use (EULA) | <https://github.com/bitlake-dev/TableSearch/blob/main/TERMS.md> |
 | Icon | `assets/icon.png`, 300×300 |
 
 Resubmit from the same offer: **Technical configuration** takes the new `.pbiviz` — Partner Center
@@ -249,7 +249,7 @@ Optional after that:
 
 Known state and limitations, not a to-do list.
 
-- **Published** at <https://github.com/francesco1119/TableSearch>, branch `main`, MIT, public.
+- **Published** at <https://github.com/bitlake-dev/TableSearch>, branch `main`, MIT, public.
   History starts clean; the inherited clone history survives only on the local `tablesearch` and
   `master` branches, which were never pushed and can be deleted.
 

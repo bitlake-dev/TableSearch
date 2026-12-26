@@ -46,10 +46,10 @@ Changes
 -------
 
 Any change to this policy will be published in this file, in the repository at
-<https://github.com/francesco1119/TableSearch>, with the date above updated.
+<https://github.com/bitlake-dev/TableSearch>, with the date above updated.
 
 Contact
 -------
 
 Francesco Mantovani — <https://bitlake.dev>
-Issues and questions: <https://github.com/francesco1119/TableSearch/issues>
+Issues and questions: <https://github.com/bitlake-dev/TableSearch/issues>

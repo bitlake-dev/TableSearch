@@ -51,4 +51,4 @@ Author
 
 Francesco Mantovani — <https://bitlake.dev>
 
-Bugs and feature requests: <https://github.com/francesco1119/TableSearch/issues>
+Bugs and feature requests: <https://github.com/bitlake-dev/TableSearch/issues>

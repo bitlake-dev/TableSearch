@@ -62,13 +62,13 @@ Your use of Power BI itself is governed by Microsoft's terms, not by these.
 
 Support is best-effort and voluntary. There is no service level, no guaranteed response time and
 no obligation to fix any particular issue. Bug reports and feature requests are welcome at
-<https://github.com/francesco1119/TableSearch/issues>.
+<https://github.com/bitlake-dev/TableSearch/issues>.
 
 8. Changes
 ----------
 
 These terms may change. The current version is always the one in the repository at
-<https://github.com/francesco1119/TableSearch>, with the date above updated. Continued use after
+<https://github.com/bitlake-dev/TableSearch>, with the date above updated. Continued use after
 a change means you accept it.
 
 9. Governing law
