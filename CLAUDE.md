@@ -192,8 +192,8 @@ BI Desktop's own transition UI, not a TableSearch bug — don't chase it if seen
 
 # Next time — start here
 
-**1.3.12.0 is pushed to GitHub, not sent to Partner Center** (2026-12-26). Rebuild it before sending: the links in `pbiviz.json` changed to bitlake-dev after the build. Tested in
-Power BI Desktop 2.161 the same day (update from 1.3.11, totals, filter, sort, tooltip, slicer). 1.3.11.0 is the version Microsoft is validating; keep its package in `dist/`. Change:
+**1.3.12.0 was submitted to Partner Center on 2027-01-01**, with the listing name "TableSearch" and a `sample.pbix` that contains 1.3.12.0 (Microsoft requires the same version in both files). Added that day: header and body scroll together on Tab, columns refit on a text size change, Enter opens a focused link, text sorts with `Intl.Collator`. The number formatting was tested in
+Power BI Desktop 2.161 the same day (update from 1.3.11, totals, filter, sort, tooltip, slicer). 1.3.11.0 is the live version; keep its package in `dist/`. Change:
 numeric columns with no format string in the model get thousands separators and sensible decimals
 (`defaultDecimals` in `src/table.ts`); whole-number columns stay as they were, and the filter box matches
 with or without the separators.

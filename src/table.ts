@@ -250,7 +250,7 @@ function sortKey(value: unknown, type: ColumnType): number | string {
     if (type === 'boolean') {
         return value ? 1 : 0;
     }
-    return String(value).toLowerCase();
+    return String(value);
 }
 
 export class SearchTable {
@@ -324,12 +324,18 @@ export class SearchTable {
     private readonly manualWidths = new Map<string, number>();
     private measureCtx: CanvasRenderingContext2D | null = null;
 
+    /** Where the body's scroll handler last put the header, to tell its own scrolls apart. */
+    private syncedScrollLeft = 0;
+
     private rowHeight = 24;
+    private fontSize = 12;
     private alternateRows = false;
     private showTotals = false;
     private linkIcon = false;
 
     private locale = 'en-US';
+    /** Compares text the way the report's language does (É next to E), ignoring case. */
+    private collator = new Intl.Collator('en-US', { sensitivity: 'accent' });
     /** One formatter per column, built lazily and keyed by column identity so it's invalidated
      *  automatically whenever `buildHeader` replaces `columns`. */
     private readonly formatters = new WeakMap<ITableColumn, valueFormatter.IValueFormatter>();
@@ -376,6 +382,15 @@ export class SearchTable {
         this.body.addEventListener('scroll', () => {
             this.head.scrollLeft = this.body.scrollLeft;
             this.foot.scrollLeft = this.body.scrollLeft;
+            this.syncedScrollLeft = this.head.scrollLeft;
+        });
+        // The browser scrolls the header itself when Tab reaches a label or filter box that is out
+        // of sight; the body has to follow. An event that only echoes the sync above is skipped, or
+        // it would pull the body back while the user is still scrolling.
+        this.head.addEventListener('scroll', () => {
+            if (this.head.scrollLeft !== this.syncedScrollLeft) {
+                this.body.scrollLeft = this.head.scrollLeft;
+            }
         });
 
         this.body.addEventListener('click', (evt) => this.onBodyClick(evt));
@@ -388,6 +403,7 @@ export class SearchTable {
     /** The report's locale, for number/date format strings. Set once; does not change per update. */
     public setLocale(locale: string): void {
         this.locale = locale;
+        this.collator = new Intl.Collator(locale || undefined, { sensitivity: 'accent' });
     }
 
     /**
@@ -472,10 +488,13 @@ export class SearchTable {
         const rowHeight = Math.max(12, Math.round(appearance.rowHeight));
         const heightChanged = rowHeight !== this.rowHeight;
         this.rowHeight = rowHeight;
+        const fontSizeChanged = appearance.fontSize !== this.fontSize;
+        this.fontSize = appearance.fontSize;
 
-        if ((linkIconChanged || heightChanged) && this.columns.length > 0) {
+        if ((linkIconChanged || heightChanged || fontSizeChanged) && this.columns.length > 0) {
             // Auto-fit columns need to be re-measured: an icon takes far less room than the URL
-            // text it replaces (or vice versa), and an image column's width tracks row height.
+            // text it replaces (or vice versa), an image column's width tracks row height, and
+            // larger text needs wider columns.
             // A column the user has resized by hand is untouched.
             this.computeColumnWidths();
             this.applyColumnWidths();
@@ -905,6 +924,9 @@ export class SearchTable {
                 view.sort((a, b) => {
                     const ka = sortKey(this.rows[a][position], type);
                     const kb = sortKey(this.rows[b][position], type);
+                    if (type === 'string') {
+                        return sign * this.collator.compare(ka as string, kb as string) || a - b;
+                    }
                     if (ka < kb) {
                         return -sign;
                     }
@@ -1209,6 +1231,10 @@ export class SearchTable {
                 break;
             case 'Enter':
             case ' ':
+                if (evt.key === 'Enter' && (evt.target as HTMLElement).closest('a')) {
+                    // Enter on a focused link opens the link.
+                    break;
+                }
                 if (this.focusedRow !== null) {
                     evt.preventDefault();
                     this.selectRow(this.focusedRow, evt.ctrlKey || evt.metaKey);
